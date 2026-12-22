@@ -33,7 +33,7 @@ interface I18n {
 const I18nContext = createContext<I18n | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useStoredState<Language>('zhar-testo:language', parseLanguage);
+  const [language, setLanguage] = useStoredState<Language>('zhar-testo:locale', parseLanguage);
   const t = dictionaries[language];
 
   // index.html is static, so the language-dependent parts of <head> are updated here.

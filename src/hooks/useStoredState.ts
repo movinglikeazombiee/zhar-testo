@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type SetStateAction } from 'react';
 
 /** useState that survives page reloads. `parse` validates whatever was stored. */
 export function useStoredState<T>(key: string, parse: (stored: unknown) => T) {
@@ -10,13 +10,13 @@ export function useStoredState<T>(key: string, parse: (stored: unknown) => T) {
     }
   });
 
-  // Another tab changed the same data: take it, otherwise this tab would overwrite it.
+  // Another tab changed the same data: show it here too. Nothing is written back,
+  // otherwise two tabs that read a value differently would keep overwriting each other.
   useEffect(() => {
     const sync = (event: StorageEvent) => {
       if (event.key !== key) return;
       try {
-        const next = parse(JSON.parse(event.newValue ?? 'null'));
-        setValue((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
+        setValue(parse(JSON.parse(event.newValue ?? 'null')));
       } catch {
         // Ignore unreadable data.
       }
@@ -25,13 +25,21 @@ export function useStoredState<T>(key: string, parse: (stored: unknown) => T) {
     return () => window.removeEventListener('storage', sync);
   }, [key, parse]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      // Storage can be full or blocked; the site keeps working without it.
-    }
-  }, [key, value]);
+  /** Only changes made in this tab are saved. */
+  const update = useCallback(
+    (action: SetStateAction<T>) => {
+      setValue((current) => {
+        const next = action instanceof Function ? action(current) : action;
+        try {
+          localStorage.setItem(key, JSON.stringify(next));
+        } catch {
+          // Storage can be full or blocked; the site keeps working without it.
+        }
+        return next;
+      });
+    },
+    [key],
+  );
 
-  return [value, setValue] as const;
+  return [value, update] as const;
 }
