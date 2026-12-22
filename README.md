@@ -8,7 +8,7 @@
 
 ```bash
 npm install
-npm run dev       # режим разработки, адрес покажет терминал
+npm run dev       # режим разработки, адрес покажет терминал (заканчивается на /zhar-testo/)
 npm run build     # проверка типов и сборка в dist/
 npm run preview   # просмотр собранной версии
 ```
@@ -25,6 +25,10 @@ npm run preview   # просмотр собранной версии
 | Фотографии | `public/images/` (источники — в `IMAGE_CREDITS.md`) |
 
 Телефон `0 800 000 000` и адрес — заглушки, замените перед публикацией.
+
+## Публикация
+
+Сайт выкладывается на GitHub Pages: https://movinglikeazombiee.github.io/zhar-testo/. Каждый `git push` в `main` запускает сборку (`.github/workflows/deploy.yml`). Сайт лежит в подпапке, поэтому путь к файлу из `public/` пишите через `asset('images/…')`, а не с `/` в начале.
 
 ## Чего нет
 

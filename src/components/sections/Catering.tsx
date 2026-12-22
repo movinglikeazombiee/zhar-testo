@@ -1,3 +1,4 @@
+import { asset } from '../../utils/asset';
 import { useI18n } from '../../i18n/I18nContext';
 
 export default function Catering() {
@@ -5,7 +6,7 @@ export default function Catering() {
 
   return (
     <section className="catering" id="catering" aria-labelledby="catering-title">
-      <img src="/images/catering.jpg" alt="" width="1200" height="800" loading="lazy" />
+      <img src={asset('images/catering.jpg')} alt="" width="1200" height="800" loading="lazy" />
       <div className="container">
         <div className="catering__card reveal">
           <p className="script">{t.catering.script}</p>

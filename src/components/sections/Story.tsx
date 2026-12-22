@@ -1,7 +1,9 @@
 import { useI18n } from '../../i18n/I18nContext';
 
+import { asset } from '../../utils/asset';
+
 /** Same order as `story.chapters` in the dictionaries. */
-const images = ['/images/story-dough.jpg', '/images/story-oven.jpg', '/images/story-doner.jpg'];
+const images = [asset('images/story-dough.jpg'), asset('images/story-oven.jpg'), asset('images/story-doner.jpg')];
 
 export default function Story() {
   const { t } = useI18n();

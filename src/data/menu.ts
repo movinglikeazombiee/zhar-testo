@@ -1,10 +1,11 @@
 import type { CategoryId, PizzaSize, Product } from '../types';
+import { asset } from '../utils/asset';
 
 export const categories: { id: CategoryId; image: string }[] = [
-  { id: 'pizza', image: '/images/cat-pizza.jpg' },
-  { id: 'kebab', image: '/images/cat-kebab.jpg' },
-  { id: 'shawarma', image: '/images/cat-shawarma.jpg' },
-  { id: 'bakery', image: '/images/cat-bakery.jpg' },
+  { id: 'pizza', image: asset('images/cat-pizza.jpg') },
+  { id: 'kebab', image: asset('images/cat-kebab.jpg') },
+  { id: 'shawarma', image: asset('images/cat-shawarma.jpg') },
+  { id: 'bakery', image: asset('images/cat-bakery.jpg') },
 ];
 
 export const pizzaSizes: PizzaSize[] = [
@@ -13,7 +14,7 @@ export const pizzaSizes: PizzaSize[] = [
   { id: 'l', priceFactor: 1.55, weightFactor: 1.75 },
 ];
 
-const image = (name: string) => `/images/${name}.jpg`;
+const image = (name: string) => asset(`images/${name}.jpg`);
 
 export const products: Product[] = [
   { id: 'margherita', category: 'pizza', weight: 430, price: 189, image: image('margherita'), badges: ['veggie'] },
