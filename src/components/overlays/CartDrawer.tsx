@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Minus, Plus, Trash2, X } from 'lucide-react';
 import type { Cart } from '../../hooks/useCart';
-import { FREE_DELIVERY_FROM, MAX_QUANTITY } from '../../utils/cart';
+import { roundMoney } from '../../i18n/money';
+import { MAX_QUANTITY } from '../../utils/cart';
 import { useI18n } from '../../i18n/I18nContext';
 import Modal from '../ui/Modal';
 import CheckoutForm, { type Order, type OrderDraft } from './CheckoutForm';
@@ -20,8 +21,8 @@ export default function CartDrawer({ open, cart, onClose, onBrowse }: CartDrawer
   const titles: Record<Step, string> = { cart: t.cart.title, checkout: t.cart.checkout, done: t.cart.accepted };
   const [step, setStep] = useState<Step>('cart');
   const [order, setOrder] = useState<Order | null>(null);
-  const { lines, subtotal, delivery, total } = cart;
-  const missing = FREE_DELIVERY_FROM - subtotal;
+  const { lines, subtotal, freeFrom, delivery, total } = cart;
+  const missing = roundMoney(freeFrom - subtotal);
   const title = useRef<HTMLHeadingElement>(null);
   const shownStep = useRef(step);
   const draft = useRef<OrderDraft>({});
@@ -85,7 +86,7 @@ export default function CartDrawer({ open, cart, onClose, onBrowse }: CartDrawer
           <div className="drawer__body">
             <div className="progress">
               <p>{missing > 0 ? t.cart.missing(t.price(missing)) : t.cart.free}</p>
-              <progress max={FREE_DELIVERY_FROM} value={Math.min(subtotal, FREE_DELIVERY_FROM)} aria-label={t.cart.progress} />
+              <progress max={freeFrom} value={Math.min(subtotal, freeFrom)} aria-label={t.cart.progress} />
             </div>
             <ul className="lines">
               {lines.map((line) => (

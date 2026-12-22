@@ -254,13 +254,12 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
 
-.grid > li,
-.slider > li {
+.grid > li {
   display: grid;
 }
 
 .card {
-  /* Keeps the visually hidden button text inside the scrolling slider. */
+  /* Keeps the visually hidden button text inside the card. */
   position: relative;
   display: flex;
   flex-direction: column;
@@ -399,41 +398,6 @@
   white-space: nowrap;
 }
 
-/* Slider */
-.slider {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(82%, 290px);
-  gap: 1.25rem;
-  overflow-x: auto;
-  padding-block: 0.5rem 1.5rem;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-}
-
-.slider > li {
-  scroll-snap-align: start;
-}
-
-.slider-controls {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.slider-controls button {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--sand);
-}
-
-.slider-controls button:hover {
-  background: var(--yellow);
-}
-
 /* Menu toolbar */
 .toolbar {
   display: flex;
@@ -492,6 +456,9 @@
 /* Catering */
 .catering {
   position: relative;
+  display: grid;
+  align-content: end;
+  min-height: calc(100svh - 110px);
   padding-block: 12rem 3rem;
 }
 
@@ -515,6 +482,64 @@
   padding: 2rem;
   border-radius: var(--radius);
   background: var(--cream);
+}
+
+/* Category page */
+.banner {
+  overflow: clip;
+  padding-block: 2rem;
+}
+
+.banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.banner .script {
+  color: #9c6d22;
+}
+
+.banner h1 {
+  overflow-wrap: anywhere;
+}
+
+.banner__note {
+  max-width: 40ch;
+  margin-top: 0.75rem;
+}
+
+.banner img {
+  width: clamp(96px, 22vw, 240px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 6px solid var(--white);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
+
+/* Delivery and contacts page */
+.info {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.info__card {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+
+.info__card h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.info__card li {
+  padding-block: 0.3rem;
 }
 
 /* Subscribe */
@@ -576,5 +601,25 @@
   .hero__inner {
     grid-template-columns: 1.05fr 0.95fr;
     min-height: 560px;
+  }
+}
+
+/* Home: the four categories fit side by side, without a long scroll. */
+.categories-section {
+  padding-top: 1rem;
+}
+
+@media (min-width: 1100px) {
+  .categories {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .category {
+    align-content: start;
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .category h3 {
+    font-size: 2.2rem;
   }
 }

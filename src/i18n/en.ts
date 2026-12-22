@@ -1,8 +1,14 @@
-import type { Dictionary } from './ru';
+import type { Badge, CategoryId, PizzaSize, ProductId } from '../types';
+import { money } from './money';
 
-const number = new Intl.NumberFormat('en-GB');
+interface Chapter {
+  title: string;
+  text: string[];
+  alt: string;
+}
 
-export const en: Dictionary = {
+/** The English dictionary defines the shape: the other languages must match it. */
+export const en = {
   meta: {
     title: 'Ember & Dough — pizza, kebabs and savoury bakes delivered',
     description:
@@ -10,10 +16,10 @@ export const en: Dictionary = {
   },
   brand: { name: 'Ember&Dough', sub: 'hot bakery', home: 'Ember and Dough — back to top' },
 
-  price: (value) => `${number.format(value)} UAH`,
-  weight: (grams) => `${grams} g`,
-  sizes: { s: '25 cm', m: '30 cm', l: '40 cm' },
-  badges: { new: 'New', hit: 'Popular', spicy: 'Spicy', veggie: 'Meat-free' },
+  ...money('en-GB', 'GBP'),
+  weight: (grams: number) => `${grams} g`,
+  sizes: { s: '25 cm', m: '30 cm', l: '40 cm' } as Record<PizzaSize['id'], string>,
+  badges: { new: 'New', hit: 'Popular', spicy: 'Spicy', veggie: 'Meat-free' } as Record<Badge, string>,
   hours: 'Daily 10:00 – 23:00',
 
   skipToContent: 'Skip to content',
@@ -24,11 +30,12 @@ export const en: Dictionary = {
     sections: 'Menu sections',
     search: 'Search the menu',
     language: 'Site language',
+    new: 'New',
     about: 'About us',
     catering: 'Catering',
     contacts: 'Delivery & contacts',
-    favorites: (count) => `Favourites: ${count}`,
-    cart: (count) => `Cart: ${count} ${count === 1 ? 'item' : 'items'}`,
+    favorites: (count: number) => `Favourites: ${count}`,
+    cart: (count: number) => `Cart: ${count} ${count === 1 ? 'item' : 'items'}`,
   },
 
   hero: {
@@ -55,7 +62,7 @@ export const en: Dictionary = {
     kebab: { title: 'Kebabs', tagline: 'off the coals', note: 'Marinated overnight, grilled after you order' },
     shawarma: { title: 'Shawarma', tagline: 'filling and quick', note: 'Thin lavash, juicy meat and our own sauces' },
     bakery: { title: 'Bakery', tagline: 'savoury and hot', note: 'Khachapuri, samsa, pies, pretzels and puffs' },
-  },
+  } as Record<CategoryId, { title: string; tagline: string; note: string }>,
 
   story: {
     script: 'how we cook',
@@ -83,14 +90,12 @@ export const en: Dictionary = {
         ],
         alt: 'A cook carving meat from a spit',
       },
-    ],
+    ] as Chapter[],
   },
 
   novelties: {
     script: 'Hot finds',
     title: 'New and popular, any day',
-    previous: 'Scroll back',
-    next: 'Scroll forward',
   },
 
   menu: {
@@ -101,15 +106,15 @@ export const en: Dictionary = {
     category: 'Category',
     search: 'Search the menu',
     placeholder: 'Try: cheese, chicken…',
-    found: (count) => `Dishes found: ${count}`,
+    found: (count: number) => `Dishes found: ${count}`,
     noFavorites: 'Dishes you mark with a heart will show up here.',
     nothing: 'Nothing found. Try another word.',
     showAll: 'Show the full menu',
   },
 
   card: {
-    addFavorite: (name) => `Add to favourites: ${name}`,
-    size: (name) => `Size: ${name}`,
+    addFavorite: (name: string) => `Add to favourites: ${name}`,
+    size: (name: string) => `Size: ${name}`,
     add: 'Add',
   },
 
@@ -132,7 +137,7 @@ export const en: Dictionary = {
     pretzel: { name: 'Bavarian Pretzels', description: 'Coarse salt and a soft middle. 2 pieces.' },
     'puff-spinach': { name: 'Spinach Puff', description: 'Spinach, sun-dried tomatoes and feta in puff pastry.' },
     borek: { name: 'Cheese Börek', description: 'Coiled pies made of thin pastry. 4 pieces.' },
-  },
+  } as Record<ProductId, { name: string; description: string }>,
 
   catering: {
     script: 'parties and offices',
@@ -153,9 +158,10 @@ export const en: Dictionary = {
   footer: {
     about: 'Pizza, kebabs and savoury bakes. Cooked after you order.',
     menu: 'Menu',
+    pages: 'Pages',
     delivery: 'Delivery & payment',
-    deliveryPrice: (price) => `Delivery ${price}`,
-    freeFrom: (price) => `Free from ${price}`,
+    deliveryPrice: (price: string) => `Delivery ${price}`,
+    freeFrom: (price: string) => `Free from ${price}`,
     pickup: 'Pickup is free',
     payment: 'Cash or card on receipt',
     contacts: 'Contacts',
@@ -163,16 +169,18 @@ export const en: Dictionary = {
     note: 'Demo site: the name, address, phone number and prices are made up, and orders are not sent anywhere. Photos: Pexels.',
   },
 
+  contacts: { script: 'we are close by' },
+
   floating: {
     call: 'Call us',
     promoLabel: 'Offer',
-    promo: (price) => `Free delivery on orders from ${price}`,
+    promo: (price: string) => `Free delivery on orders from ${price}`,
     hide: 'Hide offer',
   },
 
   toast: {
-    added: (name) => `Added to cart: ${name}`,
-    limit: (max) => `Maximum ${max} of one item`,
+    added: (name: string) => `Added to cart: ${name}`,
+    limit: (max: number) => `Maximum ${max} of one item`,
   },
 
   cart: {
@@ -181,17 +189,17 @@ export const en: Dictionary = {
     accepted: 'Order received',
     back: 'Back to cart',
     close: 'Close cart',
-    thanks: (name, num, total) => `Thank you, ${name}! Order no. ${num}, ${total}.`,
+    thanks: (name: string, num: number, total: string) => `Thank you, ${name}! Order no. ${num}, ${total}.`,
     demo: 'This is a demo site: the order was not sent and nobody will cook it.',
     ok: 'OK',
     empty: 'Nothing here yet. Time to pick something hot.',
     toMenu: 'Go to the menu',
-    missing: (price) => `${price} more for free delivery`,
+    missing: (price: string) => `${price} more for free delivery`,
     free: 'Delivery is free',
     progress: 'Progress to free delivery',
-    less: (name) => `Fewer: ${name}`,
-    more: (name) => `More: ${name}`,
-    remove: (name) => `Remove: ${name}`,
+    less: (name: string) => `Fewer: ${name}`,
+    more: (name: string) => `More: ${name}`,
+    remove: (name: string) => `Remove: ${name}`,
     items: 'Dishes',
     delivery: 'Delivery',
     deliveryFree: 'free',
@@ -212,6 +220,8 @@ export const en: Dictionary = {
       phone: 'Check the number: some digits are missing',
       address: 'Enter the street and house number',
     },
-    submit: (total) => `Place order: ${total}`,
+    submit: (total: string) => `Place order: ${total}`,
   },
 };
+
+export type Dictionary = typeof en;

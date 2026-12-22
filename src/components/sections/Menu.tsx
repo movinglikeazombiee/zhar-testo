@@ -1,32 +1,28 @@
+import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { categories, products } from '../../data/menu';
 import { useI18n } from '../../i18n/I18nContext';
 import type { MenuFilter } from '../../types';
-import ProductCard, { type ProductActions } from '../ProductCard';
+import type { ProductActions } from '../ProductCard';
+import ProductGrid from '../ProductGrid';
 
-const normalize = (text: string) => text.toLowerCase().replaceAll('ё', 'е').trim();
+/** Lets "doner" find "döner" and "lopata" find "łopata". */
+const normalize = (text: string) =>
+  text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('ł', 'l').trim();
 
 const focusTitle = () => document.getElementById('menu-title')?.focus({ preventScroll: true });
 
-type MenuProps = ProductActions & {
-  filter: MenuFilter;
-  query: string;
-  onFilterChange: (filter: MenuFilter) => void;
-  onQueryChange: (query: string) => void;
-};
-
-export default function Menu({ filter, query, onFilterChange, onQueryChange, ...actions }: MenuProps) {
+export default function Menu(actions: ProductActions) {
+  const [filter, setFilter] = useState<MenuFilter>('all');
+  const [query, setQuery] = useState('');
   const { t } = useI18n();
   const tabs: { id: MenuFilter; title: string }[] = [
     { id: 'all', title: t.menu.all },
     ...categories.map(({ id }) => ({ id, title: t.categories[id].title })),
-    { id: 'favorites', title: t.menu.favorites },
   ];
   const needle = normalize(query);
   const visible = products.filter((product) => {
-    const inTab =
-      filter === 'all' ||
-      (filter === 'favorites' ? actions.favorites.includes(product.id) : product.category === filter);
+    const inTab = filter === 'all' || product.category === filter;
     return inTab && normalize(`${t.products[product.id].name} ${t.products[product.id].description}`).includes(needle);
   });
 
@@ -35,13 +31,13 @@ export default function Menu({ filter, query, onFilterChange, onQueryChange, ...
       <div className="container">
         <header className="section__head">
           <p className="script">{t.menu.script}</p>
-          <h2 id="menu-title" tabIndex={-1}>{t.menu.title}</h2>
+          <h1 id="menu-title" tabIndex={-1}>{t.menu.title}</h1>
         </header>
 
         <div className="toolbar">
           <div className="tabs" role="group" aria-label={t.menu.category}>
             {tabs.map((tab) => (
-              <button key={tab.id} type="button" aria-pressed={tab.id === filter} onClick={() => onFilterChange(tab.id)}>
+              <button key={tab.id} type="button" aria-pressed={tab.id === filter} onClick={() => setFilter(tab.id)}>
                 {tab.title}
               </button>
             ))}
@@ -54,7 +50,7 @@ export default function Menu({ filter, query, onFilterChange, onQueryChange, ...
               type="search"
               placeholder={t.menu.placeholder}
               value={query}
-              onChange={(event) => onQueryChange(event.target.value)}
+              onChange={(event) => setQuery(event.target.value)}
             />
           </label>
         </div>
@@ -64,35 +60,19 @@ export default function Menu({ filter, query, onFilterChange, onQueryChange, ...
         </p>
 
         {visible.length > 0 ? (
-          <ul className="grid">
-            {visible.map((product) => (
-              <li key={product.id}>
-                <ProductCard
-                  product={product}
-                  {...actions}
-                  onToggleFavorite={(id) => {
-                    // In the favorites tab the card is removed together with the focused button.
-                    if (filter === 'favorites') focusTitle();
-                    actions.onToggleFavorite(id);
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
+          <ProductGrid products={visible} {...actions} />
         ) : (
           <div className="empty">
             <p>
-              {filter === 'favorites' && !needle
-                ? t.menu.noFavorites
-                : t.menu.nothing}
+              {t.menu.nothing}
             </p>
             <button
               type="button"
               className="button"
               onClick={() => {
                 focusTitle();
-                onFilterChange('all');
-                onQueryChange('');
+                setFilter('all');
+                setQuery('');
               }}
             >
               {t.menu.showAll}

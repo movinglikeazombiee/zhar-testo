@@ -10,7 +10,7 @@ export default function Catering() {
       <div className="container">
         <div className="catering__card reveal">
           <p className="script">{t.catering.script}</p>
-          <h2 id="catering-title">{t.catering.title}</h2>
+          <h1 id="catering-title">{t.catering.title}</h1>
           <p>
             {t.catering.text}
           </p>

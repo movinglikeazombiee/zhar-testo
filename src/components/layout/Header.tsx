@@ -1,44 +1,44 @@
 import { useState } from 'react';
 import { Heart, Menu as MenuIcon, Search, ShoppingCart, X } from 'lucide-react';
 import { categories } from '../../data/menu';
-import type { MenuFilter } from '../../types';
+import { href, navigate, type Route } from '../../hooks/useRoute';
 import { useI18n } from '../../i18n/I18nContext';
 import LanguageSwitch from '../ui/LanguageSwitch';
 import Logo from '../ui/Logo';
 import Modal from '../ui/Modal';
 
 interface HeaderProps {
+  route: Route;
   cartCount: number;
   favoritesCount: number;
-  onCategory: (filter: MenuFilter) => void;
   onSearch: () => void;
   onCart: () => void;
 }
 
-export default function Header({ cartCount, favoritesCount, onCategory, onSearch, onCart }: HeaderProps) {
+export default function Header({ route, cartCount, favoritesCount, onSearch, onCart }: HeaderProps) {
   const [navOpen, setNavOpen] = useState(false);
   const { t } = useI18n();
-  const pageLinks = [
-    { href: '#story', label: t.header.about },
-    { href: '#catering', label: t.header.catering },
-    { href: '#footer', label: t.header.contacts },
-  ];
 
-  const go = (filter: MenuFilter) => {
-    setNavOpen(false);
-    // Wait for the dialog to close, otherwise the page is still scroll-locked.
-    requestAnimationFrame(() => onCategory(filter));
-  };
+  const link = (target: Route, label: string) => (
+    <li key={target}>
+      <a href={href(target)} aria-current={route === target ? 'page' : undefined} onClick={() => setNavOpen(false)}>
+        {label}
+      </a>
+    </li>
+  );
 
-  const categoryButtons = (
+  const menuLinks = (
     <>
-      {categories.map((category) => (
-        <li key={category.id}>
-          <button type="button" onClick={() => go(category.id)}>
-            {t.categories[category.id].title}
-          </button>
-        </li>
-      ))}
+      {categories.map(({ id }) => link(id, t.categories[id].title))}
+      {link('menu', t.header.menu)}
+    </>
+  );
+  const pageLinks = (
+    <>
+      {link('new', t.header.new)}
+      {link('about', t.header.about)}
+      {link('catering', t.header.catering)}
+      {link('contacts', t.header.contacts)}
     </>
   );
 
@@ -55,17 +55,11 @@ export default function Header({ cartCount, favoritesCount, onCategory, onSearch
           <a className="header__phone" href="tel:0800000000">
             0 800 000 000
           </a>
-          <ul className="header__pages">
-            {pageLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
+          <ul className="header__pages">{pageLinks}</ul>
         </div>
 
         <nav className="header__nav" aria-label={t.header.sections}>
-          <ul>{categoryButtons}</ul>
+          <ul>{menuLinks}</ul>
         </nav>
 
         <div className="header__actions">
@@ -76,7 +70,7 @@ export default function Header({ cartCount, favoritesCount, onCategory, onSearch
           <button
             type="button"
             className="icon-button header__favorites"
-            onClick={() => onCategory('favorites')}
+            onClick={() => navigate('favorites')}
             aria-label={t.header.favorites(favoritesCount)}
           >
             <Heart aria-hidden="true" />
@@ -103,15 +97,10 @@ export default function Header({ cartCount, favoritesCount, onCategory, onSearch
             <X aria-hidden="true" />
           </button>
         </div>
-        <ul className="mobile-nav">{categoryButtons}</ul>
+        <ul className="mobile-nav">{menuLinks}</ul>
         <ul className="mobile-nav mobile-nav--small">
-          {pageLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={() => setNavOpen(false)}>
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {pageLinks}
+          {link('favorites', t.menu.favorites)}
           <li>
             <a href="tel:0800000000">0 800 000 000</a>
           </li>

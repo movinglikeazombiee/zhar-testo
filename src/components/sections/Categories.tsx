@@ -1,12 +1,12 @@
 import { categories } from '../../data/menu';
 import { useI18n } from '../../i18n/I18nContext';
-import type { MenuFilter } from '../../types';
+import { href } from '../../hooks/useRoute';
 
-export default function Categories({ onSelect }: { onSelect: (filter: MenuFilter) => void }) {
+export default function Categories() {
   const { t } = useI18n();
 
   return (
-    <section className="section" aria-labelledby="categories-title">
+    <section className="section categories-section" aria-labelledby="categories-title">
       <div className="container">
         <h2 id="categories-title" className="visually-hidden">
           {t.categoriesTitle}
@@ -19,10 +19,10 @@ export default function Categories({ onSelect }: { onSelect: (filter: MenuFilter
                 <h3>{t.categories[category.id].title}</h3>
                 <p className="script">{t.categories[category.id].tagline}</p>
                 <p className="category__note">{t.categories[category.id].note}</p>
-                <button type="button" className="button" onClick={() => onSelect(category.id)}>
+                <a className="button" href={href(category.id)}>
                   {t.choose}
                   <span className="visually-hidden">: {t.categories[category.id].title}</span>
-                </button>
+                </a>
               </div>
             </li>
           ))}

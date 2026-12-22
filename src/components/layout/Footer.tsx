@@ -1,10 +1,9 @@
 import { categories } from '../../data/menu';
-import type { MenuFilter } from '../../types';
-import { DELIVERY_PRICE, FREE_DELIVERY_FROM } from '../../utils/cart';
+import { href } from '../../hooks/useRoute';
 import { useI18n } from '../../i18n/I18nContext';
 import Logo from '../ui/Logo';
 
-export default function Footer({ onCategory }: { onCategory: (filter: MenuFilter) => void }) {
+export default function Footer() {
   const { t } = useI18n();
 
   return (
@@ -19,20 +18,28 @@ export default function Footer({ onCategory }: { onCategory: (filter: MenuFilter
           <ul>
             {categories.map((category) => (
               <li key={category.id}>
-                <button type="button" onClick={() => onCategory(category.id)}>
+                <a href={href(category.id)}>
                   {t.categories[category.id].title}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h2>{t.footer.delivery}</h2>
+          <h2>{t.footer.pages}</h2>
           <ul>
-            <li>{t.footer.deliveryPrice(t.price(DELIVERY_PRICE))}</li>
-            <li>{t.footer.freeFrom(t.price(FREE_DELIVERY_FROM))}</li>
-            <li>{t.footer.pickup}</li>
-            <li>{t.footer.payment}</li>
+            <li>
+              <a href={href('new')}>{t.header.new}</a>
+            </li>
+            <li>
+              <a href={href('about')}>{t.header.about}</a>
+            </li>
+            <li>
+              <a href={href('catering')}>{t.header.catering}</a>
+            </li>
+            <li>
+              <a href={href('contacts')}>{t.header.contacts}</a>
+            </li>
           </ul>
         </div>
         <div>

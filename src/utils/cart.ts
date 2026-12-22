@@ -1,5 +1,5 @@
 import { pizzaSizes, productsById } from '../data/menu';
-import type { Dictionary } from '../i18n/ru';
+import type { Dictionary } from '../i18n/en';
 import type { CartItem, CartLine, PizzaSize, Product } from '../types';
 
 export const FREE_DELIVERY_FROM = 600;
@@ -28,7 +28,7 @@ export function toCartLine(item: CartItem, t: Dictionary): CartLine | null {
     name: t.products[product.id].name,
     details: [item.size && t.sizes[item.size], t.weight(productWeight(product, item.size))].filter(Boolean).join(', '),
     image: product.image,
-    unitPrice: productPrice(product, item.size),
+    unitPrice: t.convert(productPrice(product, item.size)),
     quantity: item.quantity,
   };
 }

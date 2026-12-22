@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useI18n } from '../../i18n/I18nContext';
+import { roundMoney } from '../../i18n/money';
 
 export interface Order {
   number: number;
@@ -25,7 +26,7 @@ export default function CheckoutForm({ draft, subtotal, delivery, onSubmit }: Ch
   const { t } = useI18n();
   const [method, setMethod] = useState<'delivery' | 'pickup'>(draft.method === 'pickup' ? 'pickup' : 'delivery');
   const [errors, setErrors] = useState<Errors>({});
-  const total = subtotal + (method === 'delivery' ? delivery : 0);
+  const total = roundMoney(subtotal + (method === 'delivery' ? delivery : 0));
 
   // There is no server: a real shop must validate all of this again on the backend.
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {

@@ -72,8 +72,15 @@ h1 {
   font-size: clamp(2.3rem, 5.2vw, 4.4rem);
 }
 
-h2 {
+h2,
+.section__head h1,
+.catering h1 {
   font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+/* The page receives focus after navigation; an outline around all of it is noise. */
+main:focus {
+  outline: none;
 }
 
 h3 {
@@ -222,14 +229,6 @@ button:disabled {
 
 .section__head .script {
   color: #a9762a;
-}
-
-.section__head--row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
 }
 
 .empty {

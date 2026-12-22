@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useI18n } from '../i18n/I18nContext';
+import { roundMoney } from '../i18n/money';
 import type { CartItem, CartLine } from '../types';
 import { DELIVERY_PRICE, FREE_DELIVERY_FROM, isCartItem, itemKey, MAX_QUANTITY, toCartLine } from '../utils/cart';
 import { useStoredState } from './useStoredState';
@@ -53,10 +54,13 @@ export function useCart() {
   );
 
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
-  const subtotal = lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0);
-  const delivery = subtotal >= FREE_DELIVERY_FROM || subtotal === 0 ? 0 : DELIVERY_PRICE;
+  // All amounts below are in the currency of the chosen language.
+  const subtotal = roundMoney(lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0));
+  const freeFrom = t.convert(FREE_DELIVERY_FROM);
+  const delivery = subtotal >= freeFrom || subtotal === 0 ? 0 : t.convert(DELIVERY_PRICE);
+  const total = roundMoney(subtotal + delivery);
 
-  return { lines, count, subtotal, delivery, total: subtotal + delivery, add, setQuantity, clear };
+  return { lines, count, subtotal, freeFrom, delivery, total, add, setQuantity, clear };
 }
 
 export type Cart = ReturnType<typeof useCart>;

@@ -1,6 +1,6 @@
 export type CategoryId = 'pizza' | 'kebab' | 'shawarma' | 'bakery';
 
-export type MenuFilter = CategoryId | 'all' | 'favorites';
+export type MenuFilter = CategoryId | 'all';
 
 export type Badge = 'new' | 'hit' | 'spicy' | 'veggie';
 

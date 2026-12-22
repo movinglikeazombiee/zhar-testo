@@ -6,7 +6,7 @@ export default function Values() {
   return (
     <section className="values section--white">
       <div className="container reveal">
-        <h2 className="values__title">{t.values.title}</h2>
+        <h1 className="values__title">{t.values.title}</h1>
         <p className="script values__script">{t.values.script}</p>
       </div>
     </section>

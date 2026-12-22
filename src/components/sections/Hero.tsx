@@ -41,7 +41,7 @@ export default function Hero() {
             {t.hero.lead}
           </p>
           <div className="hero__actions">
-            <a className="button" href="#menu">
+            <a className="button" href="#/menu">
               {t.hero.order}
             </a>
           </div>

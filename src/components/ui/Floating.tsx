@@ -16,8 +16,8 @@ export default function Floating() {
       </a>
       {promoVisible && (
         <aside className="promo" aria-label={t.floating.promoLabel}>
-          <a href="#menu">
-            {t.floating.promo(t.price(FREE_DELIVERY_FROM))} <span aria-hidden="true">»</span>
+          <a href="#/menu">
+            {t.floating.promo(t.price(t.convert(FREE_DELIVERY_FROM)))} <span aria-hidden="true">»</span>
           </a>
           <button type="button" onClick={() => {
               setPromoVisible(false);

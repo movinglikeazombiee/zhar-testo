@@ -61,7 +61,7 @@ export default function ProductCard({ product, favorites, onToggleFavorite, onAd
         )}
         <p className="card__weight">{t.weight(productWeight(product, size))}</p>
         <div className="card__footer">
-          <p className="card__price">{t.price(productPrice(product, size))}</p>
+          <p className="card__price">{t.price(t.convert(productPrice(product, size)))}</p>
           <button
             type="button"
             className="button button--small"
