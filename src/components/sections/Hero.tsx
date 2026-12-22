@@ -45,8 +45,21 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero__visual">
-          <img className="hero__pizza" src="/images/hero-pizza.jpg" alt={t.hero.pizzaAlt} width="1200" height="1200" />
-          <img className="hero__side" src="/images/hero-kebab.jpg" alt={t.hero.kebabAlt} width="500" height="500" />
+          <img
+  className="hero__pizza"
+  src={`${import.meta.env.BASE_URL}images/hero-pizza.jpg`}
+  alt={t.hero.pizzaAlt}
+  width="1200"
+  height="1200"
+/>
+
+<img
+  className="hero__side"
+  src={`${import.meta.env.BASE_URL}images/hero-kebab.jpg`}
+  alt={t.hero.kebabAlt}
+  width="500"
+  height="500"
+/>
           <p className="hero__tag">
             <span className="script">{t.hero.tagScript}</span>
             {t.hero.tag}
